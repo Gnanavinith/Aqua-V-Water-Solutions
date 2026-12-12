@@ -1,0 +1,29 @@
+# Robots & AI Crawler Policy — Aqua V Water Solutions
+User-agent: *
+Allow: /
+Disallow: /dev/effects
+
+# Explicit Answer Engine & AI Search Crawler Access
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://aquavwatersolutions.in/sitemap.xml
+# LLMs context: https://aquavwatersolutions.in/llms.txt

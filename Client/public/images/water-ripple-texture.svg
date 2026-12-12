@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="waterBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04202F"/>
+      <stop offset="35%" stop-color="#0B4F8A"/>
+      <stop offset="70%" stop-color="#0AA5C9"/>
+      <stop offset="100%" stop-color="#7EE0D0"/>
+    </linearGradient>
+    <radialGradient id="caustic1" cx="30%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#7EE0D0" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0AA5C9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="caustic2" cx="75%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#7EE0D0" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#0AA5C9" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0B4F8A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#waterBase)"/>
+  <ellipse cx="220" cy="140" rx="260" ry="130" fill="url(#caustic1)"/>
+  <ellipse cx="600" cy="260" rx="300" ry="150" fill="url(#caustic2)"/>
+  <path d="M0 120 Q 150 60 300 120 T 600 120 T 900 120" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="6"/>
+  <path d="M-50 220 Q 120 150 290 220 T 630 220 T 900 220" fill="none" stroke="#7EE0D0" stroke-opacity="0.35" stroke-width="8"/>
+  <path d="M0 310 Q 180 260 360 310 T 720 310 T 900 310" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="5"/>
+</svg>
