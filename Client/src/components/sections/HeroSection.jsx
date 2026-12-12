@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowDownRight, ShieldCheck } from 'lucide-react'
+import { ArrowDownRight } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { BUSINESS, buildWhatsAppUrl } from '../../data/siteData'
 import { useLanguage } from '../../context/LanguageContext'
@@ -86,26 +86,24 @@ export function HeroSection() {
         </svg>
       </div>
 
-      {/* Absolutely Positioned Decorative Icons */}
       <FloatingDecorIcons />
 
       {/* Main Content Stack */}
       <div className="container-aqua relative z-10">
         <div className="hero-stack">
-          {/* Small Badge Pill with ScrambleDecode */}
-          <div className="hero-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 backdrop-blur border border-aqua/25 shadow-sm">
-
+          {/* Badge Pill (13px, AA contrast) */}
+          <div className="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur border border-aqua/25 shadow-sm">
             <ScrambleDecode
               text={t.hero.badge}
-              className="text-[11px] sm:text-xs font-semibold text-deep truncate max-w-[72vw] sm:max-w-none"
+              className="text-meta font-semibold text-deep truncate max-w-[78vw] sm:max-w-none"
             />
           </div>
 
-          {/* Strictly 2-Line H1 */}
+          {/* Strictly 2-Line H1 — Gilda Display 400 (no faux bold) */}
           <h1 className="hero-title">
             <span className="hero-line-1">
-              <RotatingWord words={t.hero.words} className="text-aqua shrink-0" />
-              <Extrude3D depthColor="#0B4F8A" className="text-deep shrink-0">
+              <RotatingWord words={t.hero.words} className="text-teal shrink-0" />
+              <Extrude3D depthColor="#0B4F8A" className="text-deep font-normal shrink-0">
                 {firstWord}
               </Extrude3D>
             </span>
@@ -114,7 +112,7 @@ export function HeroSection() {
             </MaskRise>
           </h1>
 
-          {/* Reserved-Height Typewriter Subtext (prevents CLS) */}
+          {/* Reserved-Height Typewriter Subtext */}
           <div className="hero-subtext">
             <span aria-hidden="true" className="invisible block select-none">
               {t.hero.subline}
@@ -124,12 +122,12 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* CTAs (right-padded on small screens so bottom-right FABs never overlap) */}
-          <div className="flex flex-wrap items-center gap-3 pr-14 sm:pr-0">
+          {/* CTAs */}
+          <div className="flex flex-wrap items-center gap-3 pr-16 sm:pr-0 w-full sm:w-auto">
             <button
               type="button"
               onClick={scrollToEnquiry}
-              className="hero-cta bg-grad-water text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer"
+              className="hero-cta w-full sm:w-auto bg-grad-water text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer"
             >
               <RGBGlitch text={t.hero.bookDemo}>{t.hero.bookDemo}</RGBGlitch>
               <ArrowDownRight className="w-4 h-4 shrink-0" />
@@ -139,29 +137,29 @@ export function HeroSection() {
               href={buildWhatsAppUrl({ service: 'Free TDS Water Check / Demo' })}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-cta bg-white text-ink border border-deep/20 shadow-sm hover:border-whatsapp hover:text-deep transition"
+              className="hero-cta w-full sm:w-auto bg-white text-ink border border-deep/20 shadow-sm hover:border-whatsapp hover:text-deep transition"
             >
               <FaWhatsapp className="w-4 h-4 text-whatsapp shrink-0" />
               <span>{t.hero.chatWhatsapp}</span>
             </a>
           </div>
 
-          {/* Compact Single-Line Info Row (right-padded on small screens; Owner hidden < sm) */}
-          <div className="w-full flex flex-wrap sm:flex-nowrap items-center gap-x-4 sm:gap-x-6 gap-y-1 pr-14 sm:pr-0 text-xs sm:text-sm text-ink/80">
+          {/* Compact Single-Line Info Row (14px Manrope, real 600 labels) */}
+          <div className="w-full flex flex-wrap sm:flex-nowrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 pr-16 sm:pr-0 text-[14px] text-body">
             <span className="hidden sm:inline whitespace-nowrap">
-              <strong className="text-deep">Owner:</strong> {BUSINESS.owner}
+              <span className="font-semibold text-ink">Owner:</span> {BUSINESS.owner}
             </span>
             <span className="whitespace-nowrap">
-              <strong className="text-deep">Call:</strong>{' '}
+              <span className="font-semibold text-ink">Call:</span>{' '}
               <a
                 href={BUSINESS.phoneHref}
-                className="underline decoration-aqua/50 hover:text-aqua"
+                className="underline decoration-teal/60 text-teal font-medium hover:text-deep"
               >
                 {BUSINESS.phoneDisplay}
               </a>
             </span>
             <span className="whitespace-nowrap">
-              <strong className="text-deep">Hours:</strong> {BUSINESS.hours}
+              <span className="font-semibold text-ink">Hours:</span> {BUSINESS.hours}
             </span>
           </div>
         </div>

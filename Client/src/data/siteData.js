@@ -19,6 +19,13 @@ export const BUSINESS = {
     'https://www.google.com/maps?q=Madhukarai,+Coimbatore,+Tamil+Nadu+641008&output=embed',
 }
 
+export const STATS = {
+  customers: { end: 1000, suffix: '+', display: '1,000+' },
+  years: { end: 10, suffix: '+', display: '10+' },
+  response: { end: 24, suffix: 'h', display: '24h' },
+  areas: { end: 3, suffix: '', display: '3' },
+}
+
 export function buildWhatsAppUrl({
   name = '',
   area = 'Coimbatore',
@@ -255,6 +262,7 @@ export const FALLBACK_GALLERY = [
     category: 'Domestic RO',
     location: 'Madhukarai, Coimbatore',
     image: '/images/ro-purifier',
+    objectPosition: 'center center',
     caption: 'Sleek kitchen installation with balanced mineral enrichment and 12L storage.',
   },
   {
@@ -263,6 +271,7 @@ export const FALLBACK_GALLERY = [
     category: 'RO Plant & Softener',
     location: 'Pollachi Road, Coimbatore',
     image: '/images/ro-plant-softener',
+    objectPosition: 'left center',
     caption: 'Stainless steel skid RO plant paired with whole-house softener vessels.',
   },
   {
@@ -271,6 +280,7 @@ export const FALLBACK_GALLERY = [
     category: 'Service & AMC',
     location: 'Kuniyamuthur, Coimbatore',
     image: '/images/ro-service',
+    objectPosition: 'center top',
     caption: 'Before-and-after TDS verification during scheduled filter replacement.',
   },
   {
@@ -279,6 +289,25 @@ export const FALLBACK_GALLERY = [
     category: 'Domestic RO',
     location: 'Pollachi',
     image: '/images/hero-water',
+    objectPosition: 'right center',
     caption: 'Crisp 75 ppm TDS alkaline drinking water straight from the tap.',
+  },
+  {
+    _id: 'gal-5',
+    title: 'Whole-House Water Softener Setup',
+    category: 'Hard Water Care',
+    location: 'Podanur, Coimbatore',
+    image: '/images/ro-plant-softener',
+    objectPosition: 'right bottom',
+    caption: 'Resin softener vessel assembly protecting tiles, taps, and bathroom fittings.',
+  },
+  {
+    _id: 'gal-6',
+    title: 'Kitchen Countertop TDS Calibration',
+    category: 'Annual Maintenance',
+    location: 'Eachanari, Coimbatore',
+    image: '/images/ro-purifier',
+    objectPosition: 'left bottom',
+    caption: 'Scheduled sediment, carbon, and alkaline cartridge service for borewell homes.',
   },
 ]

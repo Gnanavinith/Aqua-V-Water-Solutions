@@ -122,16 +122,17 @@ export function Navbar() {
         onFocusCapture={() => setHidden(false)}
         className={`sticky top-0 z-50 h-[var(--nav-h)] border-b border-aqua/15 backdrop-blur-lg transition-[background-color,box-shadow] duration-300 ${
           scrolled
-            ? 'bg-white/92 shadow-[0_10px_30px_-14px_rgba(11,79,138,0.35)]'
-            : 'bg-white/80'
+            ? 'bg-white/95 shadow-[0_10px_30px_-14px_rgba(11,79,138,0.3)]'
+            : 'bg-white/85'
         }`}
       >
-        <div className="container-aqua flex items-center justify-between h-full gap-4">
+        {/* 3-column grid on lg+ so navigation links are truly centered */}
+        <div className="container-aqua flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center h-full gap-4">
           {/* Logo */}
-          <motion.div {...enter(0)}>
+          <motion.div {...enter(0)} className="justify-self-start">
             <Link
               to="/"
-              className="nav-logo flex items-center shrink-0 focus-visible:outline-aqua"
+              className="nav-logo flex items-center shrink-0 focus-visible:outline-teal"
               aria-label="Aqua V Water Solutions Home"
             >
               <img
@@ -144,9 +145,9 @@ export function Navbar() {
             </Link>
           </motion.div>
 
-          {/* Desktop Nav with sliding hover pill */}
+          {/* Desktop Nav (15px Manrope 500, active 600) */}
           <nav
-            className="hidden lg:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1 justify-self-center"
             aria-label="Primary"
             onMouseLeave={() => setHovered(null)}
           >
@@ -159,7 +160,7 @@ export function Navbar() {
                   onFocus={() => setHovered(item.to)}
                   className={({ isActive }) =>
                     `relative block px-4 py-2 text-[15px] transition-colors duration-200 ${
-                      isActive ? 'text-deep font-semibold' : 'text-ink/80 hover:text-deep'
+                      isActive ? 'text-deep font-semibold' : 'text-ink font-medium hover:text-deep'
                     }`
                   }
                 >
@@ -191,14 +192,14 @@ export function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2.5 justify-self-end">
             <motion.div {...enter(5)}>
               <Magnetic disabled={reduced}>
                 <a
                   href={BUSINESS.phoneHref}
-                  className="btn-shine btn-ring inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-deep/20 bg-foam text-ink text-sm hover:border-aqua hover:text-deep hover:shadow-md transition"
+                  className="btn-shine btn-ring inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-deep/20 bg-foam text-ink text-[14px] font-semibold hover:border-teal hover:text-deep hover:shadow-md transition"
                 >
-                  <Phone className="w-4 h-4 text-aqua" />
+                  <Phone className="w-4 h-4 text-teal" />
                   <span>{t.nav.callNow}</span>
                 </a>
               </Magnetic>
@@ -210,7 +211,7 @@ export function Navbar() {
                   href={buildWhatsAppUrl({ service: 'RO purifier or service' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shine btn-wa inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-whatsapp text-white text-sm font-medium shadow-sm hover:shadow-lg hover:brightness-95 transition"
+                  className="btn-shine btn-wa inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-whatsapp text-white text-[14px] font-semibold shadow-sm hover:shadow-lg hover:brightness-95 transition"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>{t.nav.whatsapp}</span>
@@ -220,7 +221,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-2 justify-self-end">
             <motion.button
               type="button"
               whileTap={{ scale: 0.9 }}
@@ -228,7 +229,7 @@ export function Navbar() {
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="p-2 rounded-xl bg-foam text-ink border border-aqua/20"
+              className="w-11 h-11 rounded-xl bg-foam text-ink border border-aqua/20 flex items-center justify-center"
             >
               <Menu className="w-5 h-5" />
             </motion.button>
@@ -257,7 +258,6 @@ export function Navbar() {
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[80] bg-ink text-white flex flex-col justify-between p-6 md:hidden overflow-hidden"
           >
-            {/* decorative glow */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full bg-aqua/25 blur-3xl"
@@ -280,7 +280,7 @@ export function Navbar() {
                 whileTap={{ scale: 0.85, rotate: 90 }}
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="p-2 rounded-xl bg-white/10 text-white"
+                className="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center"
               >
                 <X className="w-6 h-6" />
               </motion.button>
@@ -305,7 +305,7 @@ export function Navbar() {
                       }`
                     }
                   >
-                    <span className="font-sans text-sm text-white/40 tabular-nums">
+                    <span className="font-sans text-meta text-white/65 tabular-nums">
                       0{idx + 1}
                     </span>
                     <span className="transition-transform duration-300 group-hover:translate-x-2">
@@ -325,7 +325,7 @@ export function Navbar() {
             >
               <a
                 href={BUSINESS.phoneHref}
-                className="btn-shine btn-ring w-full py-3.5 rounded-full bg-white text-ink text-center font-medium flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                className="btn-shine btn-ring w-full py-3.5 rounded-full bg-white text-ink text-center font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition"
               >
                 <Phone className="w-4 h-4 text-deep" />
                 {t.nav.callNow}: {BUSINESS.phoneDisplay}
@@ -334,7 +334,7 @@ export function Navbar() {
                 href={buildWhatsAppUrl({ service: 'RO purifier or service' })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shine w-full py-3.5 rounded-full bg-whatsapp text-white text-center font-medium flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                className="btn-shine w-full py-3.5 rounded-full bg-whatsapp text-white text-center font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition"
               >
                 <FaWhatsapp className="w-4 h-4" />
                 {t.nav.whatsapp}: {BUSINESS.whatsappDisplay}

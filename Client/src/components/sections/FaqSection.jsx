@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
-import { MaskRise, ScrambleDecode } from '../text'
+import { SectionHeader } from '../common/SectionHeader'
 
 export function FaqSection({ items = [] }) {
   const { t } = useLanguage()
@@ -10,21 +10,14 @@ export function FaqSection({ items = [] }) {
 
   return (
     <section id="faq" className="section-pad bg-foam">
-      <div className="container-aqua max-w-4xl">
-        <div className="text-center mb-12">
-          <p className="text-xs uppercase tracking-[0.22em] text-aqua font-semibold mb-2">
-            <ScrambleDecode text={t.sections.faqTag} />
-          </p>
-          <MaskRise
-            as="h2"
-            className="font-heading text-ink"
-            style={{ fontSize: 'var(--text-h2)' }}
-          >
-            {t.sections.faqTitle}
-          </MaskRise>
-        </div>
+      <div className="container-aqua">
+        <SectionHeader
+          eyebrow={t.sections.faqTag}
+          title={t.sections.faqTitle}
+          animated="fade"
+        />
 
-        <div className="space-y-4">
+        <div className="space-y-4 max-w-4xl">
           {items.map((faq, idx) => {
             const isOpen = openIdx === idx
             return (
@@ -35,13 +28,13 @@ export function FaqSection({ items = [] }) {
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <span className="font-heading text-lg sm:text-xl text-ink">{faq.question}</span>
+                  <span className="font-heading text-h3 text-ink">{faq.question}</span>
                   <span
-                    className={`w-8 h-8 rounded-full bg-foam text-deep flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-45 bg-aqua text-white' : ''
+                    className={`w-11 h-11 rounded-full bg-foam text-deep flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'rotate-45 bg-teal text-white' : ''
                     }`}
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-5 h-5" />
                   </span>
                 </button>
 
@@ -54,7 +47,7 @@ export function FaqSection({ items = [] }) {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <p className="px-6 pb-6 text-sm sm:text-base text-ink/80 leading-relaxed border-t border-aqua/10 pt-4">
+                      <p className="px-6 pb-6 text-body text-body border-t border-aqua/15 pt-4 max-w-[68ch]">
                         {faq.answer}
                       </p>
                     </motion.div>

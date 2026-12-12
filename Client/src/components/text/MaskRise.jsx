@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { ensureGsapPlugins } from '../../lib/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * 4. MaskRise — lines rise smoothly from an overflow-hidden mask (H1/H2 headings).
- * Uses GSAP ScrollTrigger + SplitText with clean fallback for reduced-motion.
+ * 4. MaskRise — lines rise smoothly from an overflow-hidden mask.
+ * Applies initial states via GSAP in useLayoutEffect and triggers via
+ * IntersectionObserver so headings never stall invisible after Suspense mounts.
  */
 export function MaskRise({
   children,
@@ -12,21 +13,23 @@ export function MaskRise({
   className = '',
   delay = 0,
   immediate = false,
+  ...rest
 }) {
   const reduced = useReducedMotion()
   const ref = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (reduced || !ref.current) return
+    const node = ref.current
     const { gsap, SplitText } = ensureGsapPlugins()
     let split
+    let obs
 
     const ctx = gsap.context(() => {
       try {
-        split = new SplitText(ref.current, { type: 'lines', linesClass: 'fx-mask-rise__line' })
-        const targets = split.lines?.length ? split.lines : [ref.current]
+        split = new SplitText(node, { type: 'lines', linesClass: 'fx-mask-rise__line' })
+        const targets = split.lines?.length ? split.lines : [node]
 
-        // Wrap each line text so overflow-hidden masks the upward slide
         targets.forEach((line) => {
           const inner = document.createElement('span')
           inner.className = 'fx-mask-rise__inner'
@@ -34,50 +37,49 @@ export function MaskRise({
           line.appendChild(inner)
         })
 
-        const inners = ref.current.querySelectorAll('.fx-mask-rise__inner')
-        const animConfig = {
-          yPercent: 110,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          delay,
-          ease: 'power3.out',
+        const inners = node.querySelectorAll('.fx-mask-rise__inner')
+        gsap.set(inners, { yPercent: 110, opacity: 0 })
+
+        const play = () => {
+          gsap.to(inners, {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            delay,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          })
         }
 
         if (immediate) {
-          gsap.from(inners, animConfig)
+          play()
         } else {
-          gsap.from(inners, {
-            ...animConfig,
-            scrollTrigger: {
-              trigger: ref.current,
-              start: 'top 86%',
-              once: true,
+          obs = new IntersectionObserver(
+            (entries) => {
+              if (entries[0]?.isIntersecting) {
+                play()
+                obs.disconnect()
+              }
             },
-          })
+            { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+          )
+          obs.observe(node)
         }
       } catch {
-        gsap.from(ref.current, {
-          y: 28,
-          opacity: 0,
-          duration: 0.75,
-          delay,
-          ease: 'power3.out',
-          scrollTrigger: immediate
-            ? undefined
-            : { trigger: ref.current, start: 'top 88%', once: true },
-        })
+        gsap.set(node, { clearProps: 'transform,opacity' })
       }
     }, ref)
 
     return () => {
+      if (obs) obs.disconnect()
       ctx.revert()
       if (split && split.revert) split.revert()
     }
   }, [children, delay, immediate, reduced])
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={`fx-mask-rise ${className}`} {...rest}>
       {children}
     </Tag>
   )

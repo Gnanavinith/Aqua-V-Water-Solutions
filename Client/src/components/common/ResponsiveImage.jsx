@@ -13,6 +13,7 @@ export function ResponsiveImage({
   fill = false,
   className = '',
   imgClassName = '',
+  imgStyle,
 }) {
   const [loaded, setLoaded] = useState(false)
 
@@ -34,6 +35,7 @@ export function ResponsiveImage({
         decoding={eager ? 'sync' : 'async'}
         fetchPriority={eager ? 'high' : 'auto'}
         onLoad={() => setLoaded(true)}
+        style={imgStyle}
         className={`w-full h-full object-cover transition-[opacity,filter] duration-500 ${
           loaded ? 'opacity-100 blur-0' : 'opacity-90 blur-sm'
         } ${imgClassName}`}

@@ -80,7 +80,7 @@ export function EnquiryPopup() {
                 <Droplets className="w-5 h-5" />
               </span>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-mint font-semibold">
+                <p className="text-eyebrow text-mint">
                   Free TDS Water Check &amp; Quote
                 </p>
                 <h2 id="popup-enquiry-title" className="font-heading text-2xl text-white">

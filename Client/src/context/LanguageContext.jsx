@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { STATS } from '../data/siteData'
 
 const TRANSLATIONS = {
   en: {
@@ -42,7 +43,7 @@ const TRANSLATIONS = {
       galleryTag: 'Installations & Units',
       galleryTitle: 'Real Homes Across Coimbatore & Pollachi',
       testimonialsTag: 'Customer Stories',
-      testimonialsTitle: 'Trusted by 1,000+ Families & Businesses',
+      testimonialsTitle: `Trusted by ${STATS.customers.display} Families & Businesses`,
       areasTag: 'Local Service Areas',
       areasTitle: 'RO Service in Madhukarai, Coimbatore & Pollachi',
       faqTag: 'Common Questions',
@@ -116,7 +117,7 @@ const TRANSLATIONS = {
       galleryTag: 'நிறுவல்கள் & தயாரிப்புகள்',
       galleryTitle: 'கோவை & பொள்ளாச்சி இல்லங்களில் எங்கள் பணிகள்',
       testimonialsTag: 'வாடிக்கையாளர் கருத்துகள்',
-      testimonialsTitle: '1,000+ குடும்பங்களின் நம்பிக்கை',
+      testimonialsTitle: `${STATS.customers.display} குடும்பங்களின் நம்பிக்கை`,
       areasTag: 'சேவை பகுதிகள்',
       areasTitle: 'கோயம்புத்தூர், மதுக்கரை & பொள்ளாச்சி சேவை',
       faqTag: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
@@ -160,6 +161,14 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    if (lang === 'ta' && !document.getElementById('tamil-fonts')) {
+      const link = document.createElement('link')
+      link.id = 'tamil-fonts'
+      link.rel = 'stylesheet'
+      link.href =
+        'https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@400&display=swap'
+      document.head.appendChild(link)
+    }
   }, [lang])
 
   return (

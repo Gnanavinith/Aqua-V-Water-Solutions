@@ -2,21 +2,29 @@ import { Award, CheckCircle2, Droplets } from 'lucide-react'
 import { BUSINESS } from '../../data/siteData'
 import { useLanguage } from '../../context/LanguageContext'
 import { ResponsiveImage } from '../common/ResponsiveImage'
-import {
-  MarkerHighlight,
-  ScrambleDecode,
-  ScrollReveal,
-  TextMask,
-  WordStagger,
-} from '../text'
+import { SectionHeader } from '../common/SectionHeader'
+import { MarkerHighlight, ScrollReveal, TextMask } from '../text'
 
 export function AboutSection() {
   const { t } = useLanguage()
 
   return (
     <section id="about" className="section-pad bg-white relative overflow-hidden">
-      <div className="container-aqua">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      {/* Decorative watermark placed behind section rather than competing with H2 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-10 flex justify-center opacity-[0.06] overflow-hidden"
+      >
+        <TextMask
+          as="span"
+          className="font-heading text-[6rem] sm:text-[9rem] lg:text-[12rem] leading-none tracking-tight whitespace-nowrap"
+        >
+          PURE SHIELD
+        </TextMask>
+      </div>
+
+      <div className="container-aqua relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Visual */}
           <div className="lg:col-span-5 relative">
             <div className="rounded-[24px] overflow-hidden shadow-xl border border-aqua/15">
@@ -31,12 +39,12 @@ export function AboutSection() {
 
             <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-4 card-aqua p-4 sm:p-5 max-w-xs">
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-aqua/15 text-aqua flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-full bg-aqua/15 text-teal flex items-center justify-center shrink-0">
                   <Award className="w-5 h-5" />
                 </span>
                 <div>
-                  <p className="font-heading text-lg text-ink">{BUSINESS.owner}</p>
-                  <p className="text-xs text-ink/70">Founder &amp; Lead RO Specialist</p>
+                  <p className="font-heading text-h4 text-ink">{BUSINESS.owner}</p>
+                  <p className="text-meta text-muted">Founder &amp; Lead RO Specialist</p>
                 </div>
               </div>
             </div>
@@ -44,33 +52,19 @@ export function AboutSection() {
 
           {/* Right Story */}
           <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.22em] text-aqua font-semibold mb-3">
-              <ScrambleDecode text={t.about.tag} />
-            </p>
-
-            <WordStagger
-              text={t.about.heading}
-              as="h2"
-              className="font-heading text-ink block mb-6"
-              style={{ fontSize: 'var(--text-h2)' }}
+            <SectionHeader
+              eyebrow={t.about.tag}
+              title={t.about.heading}
+              animated="stagger"
+              className="!mb-6"
             />
 
-            {/* Big TextMask water texture accent */}
-            <div className="mb-6">
-              <TextMask
-                as="p"
-                className="font-heading text-4xl sm:text-5xl tracking-tight select-none"
-              >
-                PURE SHIELD
-              </TextMask>
-            </div>
-
-            <div className="space-y-4 text-ink/85">
+            <div className="space-y-4 text-body text-body max-w-[65ch]">
               <ScrollReveal text={t.about.p1} />
               <p>
-                Led by <strong>{BUSINESS.owner}</strong> with hands-on expertise across domestic
-                RO + UV + UF + Alkaline purifiers, water softeners, and commercial RO plants, we
-                test your source TDS first and give{' '}
+                Led by <span className="font-semibold text-ink">{BUSINESS.owner}</span> with
+                hands-on expertise across domestic RO + UV + UF + Alkaline purifiers, water
+                softeners, and commercial RO plants, we test your source TDS first and give{' '}
                 <MarkerHighlight>transparent, zero-guesswork advice</MarkerHighlight>.
               </p>
             </div>
@@ -83,16 +77,16 @@ export function AboutSection() {
               ].map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-foam border border-aqua/15 text-sm text-ink"
+                  className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-foam border border-aqua/15 text-small text-ink"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-aqua shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-teal shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 flex items-center gap-2 text-xs text-deep/80">
-              <Droplets className="w-4 h-4 text-aqua" />
+            <div className="mt-6 flex items-center gap-2 text-meta text-muted">
+              <Droplets className="w-4 h-4 text-teal shrink-0" />
               <span>Based in {BUSINESS.address}</span>
             </div>
           </div>

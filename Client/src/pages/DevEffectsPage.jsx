@@ -213,7 +213,7 @@ export default function DevEffectsPage() {
       <div className="container-aqua">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-aqua font-semibold">
+            <p className="text-eyebrow text-teal">
               Component Showcase · /dev/effects
             </p>
             <h1 className="font-heading text-4xl sm:text-5xl text-ink mt-1">
@@ -237,7 +237,7 @@ export default function DevEffectsPage() {
                 <span className="font-heading text-lg text-deep">
                   {card.num}. {card.name}
                 </span>
-                <span className="text-xs text-ink/60">{card.desc}</span>
+                <span className="text-meta text-muted">{card.desc}</span>
               </div>
               <div className="p-4 rounded-2xl bg-foam border border-aqua/10 min-h-[84px] flex items-center">
                 {card.demo}

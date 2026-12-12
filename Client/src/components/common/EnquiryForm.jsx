@@ -65,7 +65,7 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
           <CheckCircle2 className="w-9 h-9" />
         </div>
         <h3 className="font-heading text-2xl text-ink">{t.form.successTitle}</h3>
-        <p className="mt-2 text-ink/75 text-sm">{t.form.successDesc}</p>
+        <p className="mt-2 text-body text-small">{t.form.successDesc}</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href={lastWhatsappUrl}
@@ -114,10 +114,10 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder={t.form.namePlaceholder}
-            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-ink/40 focus:border-aqua focus:bg-white transition"
+            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-muted focus:border-teal focus:bg-white transition"
             required
           />
-          {errors.name && <p className="text-xs text-coral mt-1">{errors.name}</p>}
+          {errors.name && <p className="text-meta font-medium text-[#C93B3B] mt-1">{errors.name}</p>}
         </div>
 
         <div>
@@ -132,10 +132,10 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder={t.form.phonePlaceholder}
-            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-ink/40 focus:border-aqua focus:bg-white transition"
+            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-muted focus:border-teal focus:bg-white transition"
             required
           />
-          {errors.phone && <p className="text-xs text-coral mt-1">{errors.phone}</p>}
+          {errors.phone && <p className="text-meta font-medium text-[#C93B3B] mt-1">{errors.phone}</p>}
         </div>
       </div>
 
@@ -187,7 +187,7 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder={t.form.messagePlaceholder}
-          className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-ink/40 focus:border-aqua focus:bg-white transition resize-y"
+          className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-muted focus:border-teal focus:bg-white transition resize-y"
         />
       </div>
 

@@ -2,21 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * 15. SquiggleUnderline — animated SVG wavy underline (links, subheads).
+ * 15. SquiggleUnderline — animated SVG wavy underline sized strictly to its inline text width.
  */
 export function SquiggleUnderline({
   children,
   className = '',
-  color = '#0AA5C9',
+  color = '#0A7F9E',
   triggerOnHover = false,
 }) {
   const reduced = useReducedMotion()
   const ref = useRef(null)
-  const [drawn, setDrawn] = useState(reduced || !triggerOnHover)
+  const [drawn, setDrawn] = useState(!triggerOnHover)
 
   useEffect(() => {
     if (reduced || triggerOnHover) return
-    setDrawn(false)
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -24,18 +23,20 @@ export function SquiggleUnderline({
           obs.disconnect()
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     )
     if (ref.current) obs.observe(ref.current)
     return () => obs.disconnect()
   }, [reduced, triggerOnHover])
+
+  const isDrawn = reduced || drawn
 
   return (
     <span
       ref={ref}
       onMouseEnter={() => triggerOnHover && !reduced && setDrawn(true)}
       onMouseLeave={() => triggerOnHover && !reduced && setDrawn(false)}
-      className={`fx-squiggle ${className}`}
+      className={`fx-squiggle inline-block ${className}`}
     >
       {children}
       <svg
@@ -51,7 +52,7 @@ export function SquiggleUnderline({
           strokeWidth="2.4"
           strokeLinecap="round"
           strokeDasharray="140"
-          strokeDashoffset={reduced || drawn ? '0' : '140'}
+          strokeDashoffset={isDrawn ? '0' : '140'}
           style={{ transition: 'stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1)' }}
         />
       </svg>

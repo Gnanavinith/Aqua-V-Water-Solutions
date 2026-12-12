@@ -35,7 +35,7 @@ export function Preloader() {
         />
       </div>
       <p className="mt-4 font-heading text-xl tracking-wide text-mint">Aqua V</p>
-      <p className="text-xs uppercase tracking-[0.25em] text-white/70 mt-1">
+      <p className="text-meta uppercase tracking-[0.2em] text-white/82 mt-1">
         Pure Shield Technology
       </p>
       <style>{`

@@ -15,18 +15,17 @@ export default function ContactPage() {
       />
       <section className="pt-16 pb-8 bg-ink text-white">
         <div className="container-aqua">
-          <p className="text-xs uppercase tracking-[0.22em] text-mint font-semibold mb-2">
+          <p className="text-eyebrow text-mint mb-3">
             <ScrambleDecode text="Open Daily 8:00 AM – 8:00 PM" />
           </p>
           <MaskRise
             as="h1"
             immediate
-            className="font-heading text-white"
-            style={{ fontSize: 'var(--text-h1)' }}
+            className="text-h2 md:text-display text-white"
           >
             Book a Free TDS Check or RO Service
           </MaskRise>
-          <p className="mt-4 max-w-2xl text-white/80">
+          <p className="mt-4 max-w-2xl text-lede text-white/82">
             Reach Ram directly by phone, WhatsApp, or enquiry form for fast service across
             Madhukarai, Coimbatore &amp; Pollachi.
           </p>

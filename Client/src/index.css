@@ -2,12 +2,17 @@
 
 /* ==========================================================================
    AQUA V WATER SOLUTIONS — DESIGN SYSTEM (Tailwind CSS v4 @theme + :root)
+   LINT NOTE: Never combine `font-bold` or `font-semibold` with `font-heading`
+   (Gilda Display ships weight 400 only; font-synthesis is disabled).
    ========================================================================== */
 
 @theme {
   /* Colors */
   --color-ink: #04202F;
+  --color-body: #1F3A4A;
+  --color-muted: #4A6372;
   --color-deep: #0B4F8A;
+  --color-teal: #0A7F9E;
   --color-aqua: #0AA5C9;
   --color-mint: #7EE0D0;
   --color-foam: #F2FAFC;
@@ -17,31 +22,38 @@
   --color-whatsapp: #25D366;
 
   /* Typography Families */
-  --font-heading: "Gilda Display", Georgia, serif;
-  --font-body: "Slabo 13px", Georgia, serif;
-  --font-variable: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Gilda Display", "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil-heading: "Noto Serif Tamil", serif;
+  --font-tamil-body: "Noto Sans Tamil", sans-serif;
 
-  /* Fluid Type Scale */
-  --text-hero: clamp(2.25rem, min(6.2vw, 10.5vh), 5.75rem);
-  --text-h1: clamp(2.25rem, 5vw, 4.5rem);
-  --text-h2: clamp(1.75rem, 3.5vw, 3rem);
-  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
-  --text-body: clamp(1rem, 1.1vw, 1.125rem);
-  --text-small: 0.875rem;
+  /* Fluid Type Scale (1.25 ratio, nothing below 13px) */
+  --text-display: clamp(2.5rem, min(6vw, 10vh), 5rem);
+  --text-h2: clamp(1.875rem, 3.4vw, 3rem);
+  --text-h3: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-h4: 1.125rem;
+  --text-lede: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-meta: 0.8125rem;
+  --text-eyebrow: 0.8125rem;
 
   /* Radii */
   --radius-card: 24px;
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-aqua: 0 18px 50px -15px rgba(10, 165, 201, 0.22), 0 4px 16px -4px rgba(4, 32, 47, 0.08);
+  --shadow-aqua: 0 18px 50px -15px rgba(10, 165, 201, 0.2), 0 4px 16px -4px rgba(4, 32, 47, 0.08);
   --shadow-glow: 0 0 36px rgba(126, 224, 208, 0.35);
 }
 
 :root {
   /* Colors */
   --color-ink: #04202F;
+  --color-body: #1F3A4A;
+  --color-muted: #4A6372;
   --color-deep: #0B4F8A;
+  --color-teal: #0A7F9E;
   --color-aqua: #0AA5C9;
   --color-mint: #7EE0D0;
   --color-foam: #F2FAFC;
@@ -55,30 +67,32 @@
   --grad-dark: linear-gradient(160deg, #04202F 0%, #0B4F8A 100%);
 
   /* Typography */
-  --font-heading: "Gilda Display", Georgia, serif;
-  --font-body: "Slabo 13px", Georgia, serif;
-  --font-variable: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Gilda Display", "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil-heading: "Noto Serif Tamil", serif;
+  --font-tamil-body: "Noto Sans Tamil", sans-serif;
 
-  --text-hero: clamp(2.25rem, min(6.2vw, 10.5vh), 5.75rem);
-  --text-h1: clamp(2.25rem, 5vw, 4.5rem);
-  --text-h2: clamp(1.75rem, 3.5vw, 3rem);
-  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
-  --text-body: clamp(1rem, 1.1vw, 1.125rem);
-  --text-small: 0.875rem;
+  /* Fluid Type Scale */
+  --text-display: clamp(2.5rem, min(6vw, 10vh), 5rem);
+  --text-h2: clamp(1.875rem, 3.4vw, 3rem);
+  --text-h3: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-h4: 1.125rem;
+  --text-lede: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-meta: 0.8125rem;
+  --text-eyebrow: 0.8125rem;
 
-  --leading-heading: 1.08;
-  --leading-body: 1.7;
-  --tracking-heading: -0.02em;
-
-  /* Layout & Spacing */
+  /* Layout & 8px Spacing Rhythm */
   --nav-h: 70px;
-  --container-max: 1280px;
-  --section-pad: clamp(4rem, 10vw, 9rem);
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --container-max: 1200px;
+  --section-y: clamp(4rem, 8vw, 7rem);
   --radius-card: 24px;
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-aqua: 0 18px 50px -15px rgba(10, 165, 201, 0.22), 0 4px 16px -4px rgba(4, 32, 47, 0.08);
+  --shadow-aqua: 0 18px 50px -15px rgba(10, 165, 201, 0.2), 0 4px 16px -4px rgba(4, 32, 47, 0.08);
   --shadow-glow: 0 0 36px rgba(126, 224, 208, 0.35);
 }
 
@@ -95,22 +109,41 @@
 html {
   scroll-behavior: auto; /* Lenis handles smooth scrolling */
   font-size: 16px;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   font-family: var(--font-body);
-  font-size: max(15px, var(--text-body));
-  line-height: var(--leading-body);
-  color: var(--color-ink);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-body);
   background-color: var(--color-foam);
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
-  letter-spacing: var(--tracking-heading);
-  line-height: var(--leading-heading);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3,
+html[lang="ta"] h4 {
+  font-family: var(--font-tamil-heading);
+  line-height: 1.3;
+}
+
+html[lang="ta"] body {
+  font-family: var(--font-tamil-body);
 }
 
 ::selection {
@@ -119,7 +152,7 @@ h1, h2, h3, h4, .font-heading {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-aqua);
+  outline: 2px solid var(--color-teal);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -140,26 +173,82 @@ h1, h2, h3, h4, .font-heading {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-aqua);
+  background: var(--color-teal);
 }
 
-/* Container & Section Helpers */
+/* ==========================================================================
+   UNIFIED CONTAINER, TYPE ROLES & SECTION RHYTHM
+   ========================================================================== */
+
 .container-aqua {
-  width: 100%;
-  max-width: var(--container-max);
+  width: min(100% - 2 * var(--gutter), var(--container-max));
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
 .section-pad {
-  padding-block: var(--section-pad);
+  padding-block: var(--section-y);
+}
+
+.text-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.text-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.text-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.text-h4 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.text-lede {
+  font-size: var(--text-lede);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.text-small {
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.text-meta {
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+
+.text-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .card-aqua {
   background: var(--color-white);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-aqua);
-  border: 1px solid rgba(10, 165, 201, 0.12);
+  border: 1px solid rgba(10, 165, 201, 0.14);
 }
 
 .bg-grad-water {
@@ -197,9 +286,10 @@ h1, h2, h3, h4, .font-heading {
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: var(--text-hero);
-  line-height: 1.02;
-  letter-spacing: var(--tracking-heading);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
 }
 
@@ -217,23 +307,24 @@ h1, h2, h3, h4, .font-heading {
 
 .hero-subtext {
   position: relative;
-  max-width: 56ch;
+  max-width: 52ch;
   min-height: 2.8em;
-  font-size: clamp(0.95rem, 1.6vh + 0.4rem, 1.2rem);
-  line-height: 1.5;
-  color: rgba(4, 32, 47, 0.85);
+  font-size: var(--text-lede);
+  line-height: 1.6;
+  color: var(--color-body);
 }
 
 .hero-cta {
   height: clamp(44px, 6vh, 56px);
-  padding-inline: clamp(1.15rem, 2.2vw, 1.75rem);
+  padding-inline: clamp(1.25rem, 2.2vw, 1.75rem);
   border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: clamp(0.875rem, 1.2vh + 0.35rem, 1rem);
+  font-size: clamp(0.9375rem, 1vw, 1rem);
   white-space: nowrap;
 }
 
@@ -269,7 +360,8 @@ h1, h2, h3, h4, .font-heading {
 }
 
 html[lang="ta"] .hero-title {
-  font-size: clamp(1.45rem, min(4.5vw, 8.5vh), 4.5rem);
+  font-size: clamp(1.5rem, min(4.5vw, 8.5vh), 4.25rem);
+  line-height: 1.2;
 }
 
 @media (max-height: 620px) {
@@ -293,7 +385,7 @@ html[lang="ta"] .hero-title {
     gap: clamp(0.9rem, 2.6vh, 1.5rem);
   }
   .hero-title {
-    font-size: clamp(2.5rem, min(6vw, 10vh), 5rem);
+    font-size: clamp(2.5rem, min(6vw, 10vh), 4.75rem);
   }
 }
 
@@ -362,7 +454,7 @@ html[lang="ta"] .hero-title {
 }
 
 /* ==========================================================================
-   18 TEXT EFFECT UTILITY CLASSES
+   18 TEXT EFFECT UTILITY CLASSES (all wrappers inherit typography)
    ========================================================================== */
 
 /* 1. SplitFlap */
@@ -397,7 +489,7 @@ html[lang="ta"] .hero-title {
   width: 2px;
   height: 1.1em;
   margin-left: 3px;
-  background-color: var(--color-aqua);
+  background-color: var(--color-teal);
   animation: fx-blink 0.9s steps(2, start) infinite;
 }
 @keyframes fx-blink {
@@ -409,19 +501,24 @@ html[lang="ta"] .hero-title {
 /* 3. ScrambleDecode */
 .fx-scramble {
   display: inline-block;
-  letter-spacing: 0.06em;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   font-variant-numeric: tabular-nums;
 }
 
-/* 4. MaskRise */
+/* 4. MaskRise (padding prevents descender clipping; inherits heading font) */
 .fx-mask-rise {
-  overflow: hidden;
   display: inline-block;
-  vertical-align: bottom;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 .fx-mask-rise__line {
   display: block;
   overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
 }
 .fx-mask-rise__inner {
   display: block;
@@ -443,23 +540,27 @@ html[lang="ta"] .hero-title {
   }
 }
 
-/* 6. WordStagger */
+/* 6. WordStagger (inherits heading font & size) */
 .fx-word-stagger {
-  display: inline;
+  display: block;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 .fx-word-stagger__word {
   display: inline-block;
   will-change: transform, opacity;
 }
 
-/* 7. VariableWeight (uses Inter variable font axis) */
+/* 7. VariableWeight (uses multi-weight Manrope variable axis; inherits family if overridden) */
 .fx-variable-weight {
-  font-family: var(--font-variable);
-  font-variation-settings: "wght" 300;
+  font-family: var(--font-body);
+  font-variation-settings: "wght" 400;
+  font-weight: 400;
   transition: font-variation-settings 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
 }
 .fx-variable-weight:hover {
-  font-variation-settings: "wght" 820;
+  font-variation-settings: "wght" 700;
 }
 
 /* 8. MarkerHighlight */
@@ -490,7 +591,7 @@ html[lang="ta"] .hero-title {
   display: inline-flex;
   align-items: baseline;
   height: 1.06em;
-  line-height: 1.02;
+  line-height: 1.05;
   overflow: hidden;
   vertical-align: bottom;
   position: relative;
@@ -607,15 +708,15 @@ html[lang="ta"] .hero-title {
 }
 .fx-strike-replace__old {
   position: relative;
-  color: var(--color-coral);
+  color: #C93B3B;
 }
 .fx-strike-replace__line {
   position: absolute;
   left: -4%;
   right: -4%;
   top: 52%;
-  height: 2.5px;
-  background: var(--color-coral);
+  height: 2px;
+  background: #C93B3B;
   transform-origin: left center;
 }
 
@@ -647,7 +748,6 @@ html[lang="ta"] .hero-title {
 
 /* ───────── Navbar hover animations ───────── */
 
-/* shine sweep across buttons */
 .btn-shine { position: relative; overflow: hidden; }
 .btn-shine::after {
   content: '';
@@ -660,7 +760,6 @@ html[lang="ta"] .hero-title {
 }
 .btn-shine:hover::after { transform: translateX(120%); }
 
-/* phone icon ring */
 .btn-ring:hover svg { animation: ring-shake 0.7s ease-in-out; transform-origin: 50% 50%; }
 @keyframes ring-shake {
   0%, 100% { transform: rotate(0); }
@@ -671,7 +770,6 @@ html[lang="ta"] .hero-title {
   75% { transform: rotate(-5deg); }
 }
 
-/* soft WhatsApp pulse */
 .btn-wa { animation: wa-pulse 2.6s infinite; }
 .btn-wa:hover { animation: none; }
 @keyframes wa-pulse {
@@ -680,7 +778,6 @@ html[lang="ta"] .hero-title {
   100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 
-/* logo drop squish-bounce */
 .nav-logo:hover .nav-drop { animation: nav-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes nav-drop {
   0%   { transform: translateY(0) scale(1); }
@@ -699,8 +796,7 @@ html[lang="ta"] .hero-title {
 /* ───────── Purification Process Mobile Carousel & Desktop Pin ───────── */
 
 .process-section {
-  min-height: auto;
-  padding-block: clamp(3rem, 8vw, 6rem);
+  padding-block: var(--section-y);
 }
 
 .process-track {
@@ -708,7 +804,6 @@ html[lang="ta"] .hero-title {
   gap: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-inline: 1rem;
   padding-bottom: 1rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -740,17 +835,28 @@ html[lang="ta"] .hero-title {
   }
 }
 
-/* ───────── Mobile Floating Action Buttons ───────── */
+/* ───────── Floating Action Buttons (52px, 12px from edges, 12px gap) ───────── */
+.fab-container {
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  gap: 12px;
+}
+
+.fab-btn {
+  width: 52px;
+  height: 52px;
+}
+
 @media (max-width: 767px) {
   .fab-top {
     display: none;
   }
-  .fab-container {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-  }
-  .fab-btn {
-    width: 48px;
-    height: 48px;
+}
+
+@media print {
+  *, *::before, *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

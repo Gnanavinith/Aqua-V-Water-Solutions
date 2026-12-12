@@ -3,34 +3,28 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Expand, MapPin, X } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { ResponsiveImage } from '../common/ResponsiveImage'
-import { MaskRise, ScrambleDecode } from '../text'
+import { SectionHeader } from '../common/SectionHeader'
 
 export function GallerySection({ items = [] }) {
   const { t } = useLanguage()
   const [selected, setSelected] = useState(null)
+  const cards = items.slice(0, 6)
 
   return (
     <section id="gallery" className="section-pad bg-foam">
       <div className="container-aqua">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs uppercase tracking-[0.22em] text-aqua font-semibold mb-2">
-            <ScrambleDecode text={t.sections.galleryTag} />
-          </p>
-          <MaskRise
-            as="h2"
-            className="font-heading text-ink"
-            style={{ fontSize: 'var(--text-h2)' }}
-          >
-            {t.sections.galleryTitle}
-          </MaskRise>
-        </div>
+        <SectionHeader
+          eyebrow={t.sections.galleryTag}
+          title={t.sections.galleryTitle}
+          animated="fade"
+        />
 
-        {/* Responsive Masonry Columns */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-          {items.map((item, idx) => (
+        {/* Uniform 3-column CSS Grid (4/3 aspect ratio, equal card heights, zero holes) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cards.map((item, idx) => (
             <figure
               key={item._id || item.title || idx}
-              className="break-inside-avoid card-aqua overflow-hidden group cursor-pointer"
+              className="card-aqua overflow-hidden group cursor-pointer flex flex-col h-full"
               onClick={() => setSelected(item)}
             >
               <div className="relative">
@@ -38,28 +32,29 @@ export function GallerySection({ items = [] }) {
                   basePath={item.image || '/images/ro-purifier'}
                   alt={item.title}
                   width={1280}
-                  height={idx % 2 === 0 ? 960 : 820}
+                  height={960}
                   sizes="(max-width: 768px) 100vw, 33vw"
+                  imgStyle={
+                    item.objectPosition ? { objectPosition: item.objectPosition } : undefined
+                  }
                   imgClassName="group-hover:scale-105 transition-transform duration-500"
                 />
                 <button
                   type="button"
                   aria-label={`View ${item.title}`}
-                  className="absolute top-3 right-3 w-9 h-9 rounded-full bg-ink/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-3 right-3 w-11 h-11 rounded-full bg-ink/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <Expand className="w-4 h-4" />
                 </button>
               </div>
 
-              <figcaption className="p-5">
-                <span className="text-[11px] uppercase tracking-[0.16em] text-aqua font-semibold">
-                  {item.category}
-                </span>
-                <h3 className="font-heading text-xl text-ink mt-1">{item.title}</h3>
+              <figcaption className="p-6 flex flex-col flex-1">
+                <span className="text-eyebrow text-teal">{item.category}</span>
+                <h3 className="font-heading text-h3 text-ink mt-2">{item.title}</h3>
                 {item.location && (
-                  <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-ink/65">
-                    <MapPin className="w-3.5 h-3.5 text-aqua" />
-                    {item.location}
+                  <p className="mt-auto pt-3 inline-flex items-center gap-1.5 text-meta text-muted">
+                    <MapPin className="w-3.5 h-3.5 text-teal shrink-0" />
+                    <span>{item.location}</span>
                   </p>
                 )}
               </figcaption>
@@ -89,7 +84,7 @@ export function GallerySection({ items = [] }) {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close lightbox"
-                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ink/80 text-white flex items-center justify-center hover:bg-ink cursor-pointer"
+                className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-ink/85 text-white flex items-center justify-center hover:bg-ink cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -98,18 +93,16 @@ export function GallerySection({ items = [] }) {
                 basePath={selected.image || '/images/ro-purifier'}
                 alt={selected.title}
                 width={1280}
-                height={860}
+                height={960}
                 sizes="(max-width: 768px) 100vw, 800px"
                 eager
               />
 
               <div className="p-6">
-                <span className="text-xs uppercase tracking-widest text-aqua font-semibold">
-                  {selected.category}
-                </span>
-                <h3 className="font-heading text-2xl text-ink mt-1">{selected.title}</h3>
+                <span className="text-eyebrow text-teal">{selected.category}</span>
+                <h3 className="font-heading text-h3 text-ink mt-1.5">{selected.title}</h3>
                 {selected.caption && (
-                  <p className="mt-2 text-sm text-ink/80">{selected.caption}</p>
+                  <p className="mt-2 text-small text-body">{selected.caption}</p>
                 )}
               </div>
             </motion.div>

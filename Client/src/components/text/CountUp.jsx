@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * 9. CountUp — numbers smoothly count up when scrolled into view (stats strip).
+ * 9. CountUp — numbers count up cleanly to the exact target when in view.
  */
 export function CountUp({
   end = 100,
   start = 0,
-  duration = 1400,
+  duration = 750,
   suffix = '',
   prefix = '',
   className = '',
@@ -18,10 +18,7 @@ export function CountUp({
   const done = useRef(false)
 
   useEffect(() => {
-    if (reduced) {
-      setValue(end)
-      return
-    }
+    if (reduced) return
     const node = ref.current
     if (!node) return
 
@@ -32,7 +29,6 @@ export function CountUp({
       const t0 = performance.now()
       const step = (now) => {
         const p = Math.min(1, (now - t0) / duration)
-        // Ease-out cubic
         const eased = 1 - Math.pow(1 - p, 3)
         setValue(Math.round(start + (end - start) * eased))
         if (p < 1) {
@@ -51,7 +47,7 @@ export function CountUp({
           obs.disconnect()
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.15 }
     )
     obs.observe(node)
     return () => {
@@ -60,10 +56,12 @@ export function CountUp({
     }
   }, [end, start, duration, reduced])
 
+  const shown = reduced ? end : value
+
   return (
     <span ref={ref} className={`fx-count-up ${className}`}>
       {prefix}
-      {value.toLocaleString('en-IN')}
+      {shown.toLocaleString('en-IN')}
       {suffix}
     </span>
   )

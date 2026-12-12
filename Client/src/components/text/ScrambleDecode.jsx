@@ -4,19 +4,16 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+'
 
 /**
- * 3. ScrambleDecode — random glyphs resolve into target text (section tags, tagline).
+ * 3. ScrambleDecode — random glyphs resolve into target text (inherits parent typography).
  */
-export function ScrambleDecode({ text = '', className = '', duration = 700 }) {
+export function ScrambleDecode({ text = '', className = '', duration = 600 }) {
   const reduced = useReducedMotion()
   const [output, setOutput] = useState(text)
   const elRef = useRef(null)
   const hasPlayed = useRef(false)
 
   useEffect(() => {
-    if (reduced) {
-      setOutput(text)
-      return
-    }
+    if (reduced) return
     const node = elRef.current
     if (!node) return
 
@@ -53,7 +50,7 @@ export function ScrambleDecode({ text = '', className = '', duration = 700 }) {
           obs.disconnect()
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.1 }
     )
     obs.observe(node)
 
@@ -63,13 +60,9 @@ export function ScrambleDecode({ text = '', className = '', duration = 700 }) {
     }
   }, [text, duration, reduced])
 
-  useEffect(() => {
-    if (reduced || hasPlayed.current) setOutput(text)
-  }, [text, reduced])
-
   return (
     <span ref={elRef} className={`fx-scramble ${className}`}>
-      {output}
+      {reduced ? text : output}
     </span>
   )
 }

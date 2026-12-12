@@ -19,18 +19,17 @@ export default function ServicesPage() {
       />
       <section className="pt-16 pb-8 bg-ink text-white">
         <div className="container-aqua">
-          <p className="text-xs uppercase tracking-[0.22em] text-mint font-semibold mb-2">
+          <p className="text-eyebrow text-mint mb-3">
             <ScrambleDecode text="RO Sales · Service · Water Softeners · AMC" />
           </p>
           <MaskRise
             as="h1"
             immediate
-            className="font-heading text-white"
-            style={{ fontSize: 'var(--text-h1)' }}
+            className="text-h2 md:text-display text-white"
           >
             Purifiers, RO Plants &amp; Softeners
           </MaskRise>
-          <p className="mt-4 max-w-2xl text-white/80">
+          <p className="mt-4 max-w-2xl text-lede text-white/82">
             Tailored water treatment for Coimbatore, Madhukarai &amp; Pollachi homes, apartments,
             and commercial establishments.
           </p>

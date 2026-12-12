@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * 18. StrikeReplace — old word gets struck through, new pure word replaces it.
+ * 18. StrikeReplace — old value gets 2px coral strike-through, new value renders in Gilda Display (--text-h3).
  */
 export function StrikeReplace({
   oldText = 'Hard water',
@@ -11,44 +11,45 @@ export function StrikeReplace({
 }) {
   const reduced = useReducedMotion()
   const ref = useRef(null)
-  const [active, setActive] = useState(reduced)
+  const [triggered, setTriggered] = useState(false)
 
   useEffect(() => {
-    if (reduced) {
-      setActive(true)
-      return
-    }
+    if (reduced) return
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setActive(true)
+          setTriggered(true)
           obs.disconnect()
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     )
     if (ref.current) obs.observe(ref.current)
     return () => obs.disconnect()
   }, [reduced])
 
+  const active = reduced || triggered
+
   return (
     <span ref={ref} className={`fx-strike-replace ${className}`}>
-      <span className="fx-strike-replace__old opacity-80">
+      <span
+        className="font-heading text-h3 text-[#C93B3B]"
+        style={{
+          textDecorationLine: active ? 'line-through' : 'none',
+          textDecorationThickness: '2px',
+          textDecorationColor: '#C93B3B',
+        }}
+      >
         {oldText}
-        <span
-          aria-hidden="true"
-          className="fx-strike-replace__line transition-transform duration-500 ease-out"
-          style={{ transform: active ? 'scaleX(1)' : 'scaleX(0)' }}
-        />
       </span>
-      <span aria-hidden="true" className="text-coral/70 text-sm">
-        ✕
+      <span aria-hidden="true" className="text-muted text-small">
+        →
       </span>
       <span
-        className="text-aqua font-semibold transition-all duration-500 delay-200"
+        className="font-heading text-h3 text-teal transition-all duration-500 delay-150"
         style={{
-          opacity: active ? 1 : 0.25,
-          transform: active ? 'translateY(0)' : 'translateY(6px)',
+          opacity: active ? 1 : 0.35,
+          transform: active ? 'translateY(0)' : 'translateY(4px)',
         }}
       >
         {newText}
