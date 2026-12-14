@@ -49,23 +49,18 @@ export function HeroSection() {
 
   return (
     <section id="hero" className="hero-section">
-      {/* Parallax Background Photo + Left-to-Right Foam Gradient Overlay */}
-      <div
-        ref={bgRef}
-        className="absolute inset-0 pointer-events-none select-none overflow-hidden"
-      >
+      {/* Right-side hero photo: full strength, fades only toward the text */}
+      <div ref={bgRef} className="hero-visual">
         <ResponsiveImage
           basePath="/images/hero-water"
           alt="RO water purifier installation in Madhukarai, Coimbatore pouring pure alkaline drinking water"
           width={1280}
           height={720}
-          sizes="100vw"
+          sizes="(min-width: 1024px) 62vw, 100vw"
           eager
           fill
           imgClassName="hero-bg-img"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-foam via-foam/90 to-foam/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-foam via-transparent to-white/35" />
       </div>
 
       {/* Decorative Wave Divider at Bottom (pointer-events: none, zero layout height) */}

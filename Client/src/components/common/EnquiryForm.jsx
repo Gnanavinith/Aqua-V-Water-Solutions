@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { CheckCircle2, Send } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { motion } from 'framer-motion'
@@ -7,8 +7,13 @@ import { useLanguage } from '../../context/LanguageContext'
 
 const INDIAN_PHONE_REGEX = /^[6-9]\d{9}$/
 
-export function EnquiryForm({ initialService = 'RO service', compact = false }) {
+export function EnquiryForm({
+  initialService = 'RO service',
+  compact = false,
+  embedded = false,
+}) {
   const { t } = useLanguage()
+  const uid = useId()
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -54,24 +59,31 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
     window.open(waUrl, '_blank', 'noopener,noreferrer')
   }
 
+  const wrapperClass = embedded
+    ? 'space-y-3.5'
+    : `card-aqua ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'} space-y-4`
+
+  const inputClass =
+    'w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border border-deep/20 bg-foam/70 text-base sm:text-small text-ink placeholder:text-muted focus:border-teal focus:bg-white transition'
+
   if (status === 'success') {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="card-aqua p-8 text-center"
+        className={`${embedded ? 'py-4' : 'card-aqua p-8'} text-center`}
       >
-        <div className="mx-auto w-16 h-16 rounded-full bg-whatsapp/15 text-whatsapp flex items-center justify-center mb-4">
-          <CheckCircle2 className="w-9 h-9" />
+        <div className="mx-auto w-14 h-14 rounded-full bg-whatsapp/15 text-whatsapp flex items-center justify-center mb-4">
+          <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="font-heading text-2xl text-ink">{t.form.successTitle}</h3>
+        <h3 className="font-heading text-h3 text-ink">{t.form.successTitle}</h3>
         <p className="mt-2 text-body text-small">{t.form.successDesc}</p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href={lastWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-whatsapp text-white text-sm font-medium hover:brightness-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-whatsapp text-white text-[14px] font-semibold hover:brightness-95"
           >
             <FaWhatsapp className="w-4 h-4" />
             Open WhatsApp Again
@@ -88,7 +100,7 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
               })
               setStatus('idle')
             }}
-            className="px-5 py-2.5 rounded-full border border-deep/20 text-deep text-sm hover:bg-foam cursor-pointer"
+            className="w-full sm:w-auto h-11 px-5 rounded-full border border-deep/20 text-deep text-[14px] font-medium hover:bg-foam cursor-pointer"
           >
             {t.form.sendAnother}
           </button>
@@ -98,57 +110,57 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className={`card-aqua ${compact ? 'p-6' : 'p-6 sm:p-8'} space-y-4`}
-    >
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} noValidate className={wrapperClass}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
         <div>
-          <label htmlFor="enq-name" className="block text-sm font-medium text-ink mb-1.5">
+          <label htmlFor={`${uid}-name`} className="block text-[14px] font-medium text-ink mb-1">
             {t.form.name} *
           </label>
           <input
-            id="enq-name"
+            id={`${uid}-name`}
             type="text"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder={t.form.namePlaceholder}
-            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-muted focus:border-teal focus:bg-white transition"
+            className={inputClass}
             required
           />
-          {errors.name && <p className="text-meta font-medium text-[#C93B3B] mt-1">{errors.name}</p>}
+          {errors.name && (
+            <p className="text-meta font-medium text-[#C93B3B] mt-1">{errors.name}</p>
+          )}
         </div>
 
         <div>
-          <label htmlFor="enq-phone" className="block text-sm font-medium text-ink mb-1.5">
+          <label htmlFor={`${uid}-phone`} className="block text-[14px] font-medium text-ink mb-1">
             {t.form.phone} *
           </label>
           <input
-            id="enq-phone"
+            id={`${uid}-phone`}
             type="tel"
             inputMode="numeric"
             maxLength={13}
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder={t.form.phonePlaceholder}
-            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-muted focus:border-teal focus:bg-white transition"
+            className={inputClass}
             required
           />
-          {errors.phone && <p className="text-meta font-medium text-[#C93B3B] mt-1">{errors.phone}</p>}
+          {errors.phone && (
+            <p className="text-meta font-medium text-[#C93B3B] mt-1">{errors.phone}</p>
+          )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <div>
-          <label htmlFor="enq-area" className="block text-sm font-medium text-ink mb-1.5">
+          <label htmlFor={`${uid}-area`} className="block text-[14px] font-medium text-ink mb-1">
             {t.form.area} *
           </label>
           <select
-            id="enq-area"
+            id={`${uid}-area`}
             value={form.area}
             onChange={(e) => setForm({ ...form, area: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink focus:border-aqua focus:bg-white transition"
+            className={inputClass}
           >
             {t.form.areas.map((a) => (
               <option key={a} value={a}>
@@ -159,14 +171,14 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
         </div>
 
         <div>
-          <label htmlFor="enq-service" className="block text-sm font-medium text-ink mb-1.5">
+          <label htmlFor={`${uid}-service`} className="block text-[14px] font-medium text-ink mb-1">
             {t.form.service} *
           </label>
           <select
-            id="enq-service"
+            id={`${uid}-service`}
             value={form.service}
             onChange={(e) => setForm({ ...form, service: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink focus:border-aqua focus:bg-white transition"
+            className={inputClass}
           >
             {t.form.services.map((s) => (
               <option key={s} value={s}>
@@ -178,24 +190,24 @@ export function EnquiryForm({ initialService = 'RO service', compact = false }) 
       </div>
 
       <div>
-        <label htmlFor="enq-message" className="block text-sm font-medium text-ink mb-1.5">
+        <label htmlFor={`${uid}-message`} className="block text-[14px] font-medium text-ink mb-1">
           {t.form.message}
         </label>
         <textarea
-          id="enq-message"
-          rows={3}
+          id={`${uid}-message`}
+          rows={embedded ? 2 : 3}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder={t.form.messagePlaceholder}
-          className="w-full px-4 py-3 rounded-xl border border-deep/20 bg-foam/60 text-ink placeholder:text-muted focus:border-teal focus:bg-white transition resize-y"
+          className={`${inputClass} resize-y`}
         />
       </div>
 
       <button
         type="submit"
-        className="w-full py-3.5 px-6 rounded-full bg-whatsapp text-white font-semibold text-base shadow-lg hover:brightness-95 transition flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full h-12 px-6 rounded-full bg-whatsapp text-white font-semibold text-[15px] shadow-lg hover:brightness-95 transition flex items-center justify-center gap-2 cursor-pointer"
       >
-        <Send className="w-4 h-4" />
+        <Send className="w-4 h-4 shrink-0" />
         <span>{t.form.submit}</span>
       </button>
     </form>

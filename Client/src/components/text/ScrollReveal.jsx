@@ -3,10 +3,16 @@ import { ensureGsapPlugins } from '../../lib/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * 11. ScrollReveal — paragraph opacity and blur reveal word by word on scroll.
- * Guaranteed to settle to opacity: 1 even inside lazy Suspense sections.
+ * 11. ScrollReveal — paragraph opacity and blur reveal word by word.
+ * Uses scroll-scrubbed ScrollTrigger by default; supports scrub={false} for dynamic sliders.
  */
-export function ScrollReveal({ text = '', className = '', as: Tag = 'p', ...rest }) {
+export function ScrollReveal({
+  text = '',
+  className = '',
+  as: Tag = 'p',
+  scrub = true,
+  ...rest
+}) {
   const reduced = useReducedMotion()
   const ref = useRef(null)
   const words = text.split(' ')
@@ -14,37 +20,48 @@ export function ScrollReveal({ text = '', className = '', as: Tag = 'p', ...rest
   useLayoutEffect(() => {
     if (reduced || !ref.current) return
     const node = ref.current
-    const { gsap } = ensureGsapPlugins()
-    let obs
+    const { gsap, ScrollTrigger } = ensureGsapPlugins()
 
     const ctx = gsap.context(() => {
       const els = node.querySelectorAll('.fx-scroll-reveal__word')
-      gsap.set(els, { opacity: 0.35, filter: 'blur(2px)' })
 
-      obs = new IntersectionObserver(
-        (entries) => {
-          if (entries[0]?.isIntersecting) {
-            gsap.to(els, {
-              opacity: 1,
-              filter: 'blur(0px)',
-              stagger: 0.02,
-              duration: 0.45,
-              ease: 'power2.out',
-              clearProps: 'opacity,filter',
-            })
-            obs.disconnect()
+      if (scrub) {
+        gsap.fromTo(
+          els,
+          { opacity: 0.25, filter: 'blur(2px)' },
+          {
+            opacity: 1,
+            filter: 'blur(0px)',
+            stagger: 0.04,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: node,
+              start: 'top 86%',
+              end: 'top 50%',
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
           }
-        },
-        { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
-      )
-      obs.observe(node)
+        )
+      } else {
+        gsap.fromTo(
+          els,
+          { opacity: 0.25, filter: 'blur(2px)' },
+          {
+            opacity: 1,
+            filter: 'blur(0px)',
+            stagger: 0.015,
+            duration: 0.45,
+            ease: 'power2.out',
+            clearProps: 'opacity,filter',
+          }
+        )
+      }
     }, ref)
 
-    return () => {
-      if (obs) obs.disconnect()
-      ctx.revert()
-    }
-  }, [text, reduced])
+    ScrollTrigger.refresh()
+    return () => ctx.revert()
+  }, [text, scrub, reduced])
 
   return (
     <Tag ref={ref} className={className} {...rest}>

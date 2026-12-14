@@ -3,12 +3,12 @@ import { Droplet, Droplets, Filter, ShieldCheck, Sparkles, Wrench } from 'lucide
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 const ITEMS = [
-  { Icon: Droplet, top: '14%', left: '6%', size: 28, speed: 18, duration: '7s', hideMobile: false },
-  { Icon: Droplets, top: '24%', right: '8%', size: 32, speed: -22, duration: '8.5s', hideMobile: true },
-  { Icon: ShieldCheck, top: '56%', left: '4%', size: 26, speed: 14, duration: '9s', hideMobile: true },
-  { Icon: Sparkles, top: '70%', right: '10%', size: 24, speed: -16, duration: '6.5s', hideMobile: false },
-  { Icon: Filter, top: '38%', right: '4%', size: 22, speed: 20, duration: '10s', hideMobile: true },
-  { Icon: Wrench, top: '82%', left: '12%', size: 22, speed: -12, duration: '8s', hideMobile: true },
+  { Icon: Droplet, top: '8%', left: '1.5%', size: 26, speed: 18, duration: '7s', hideMobile: true },
+  { Icon: Droplets, top: '20%', right: '5%', size: 30, speed: -22, duration: '8.5s', hideMobile: true },
+  { Icon: ShieldCheck, top: '52%', left: '1.5%', size: 24, speed: 14, duration: '9s', hideMobile: true },
+  { Icon: Sparkles, top: '72%', right: '8%', size: 24, speed: -16, duration: '6.5s', hideMobile: false },
+  { Icon: Filter, top: '38%', right: '2.5%', size: 22, speed: 20, duration: '10s', hideMobile: true },
+  { Icon: Wrench, bottom: '6%', left: '2%', size: 22, speed: -12, duration: '8s', hideMobile: true },
 ]
 
 /**
@@ -37,7 +37,7 @@ export function FloatingDecorIcons({ dark = false }) {
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
       {ITEMS.map((item, idx) => {
-        const { Icon, top, left, right, size, speed, duration, hideMobile } = item
+        const { Icon, top, bottom, left, right, size, speed, duration, hideMobile } = item
         return (
           <div
             key={idx}
@@ -46,6 +46,7 @@ export function FloatingDecorIcons({ dark = false }) {
             }`}
             style={{
               top,
+              bottom,
               left,
               right,
               transform: reduced

@@ -1,12 +1,11 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useSiteContent } from '../hooks/useSiteContent'
+import { ensureGsapPlugins } from '../lib/gsapConfig'
 import { SeoHead } from '../components/common/SeoHead'
 import { HeroSection } from '../components/sections/HeroSection'
 import { TrustStripSection } from '../components/sections/TrustStripSection'
+import { AboutSection } from '../components/sections/AboutSection'
 
-const AboutSection = lazy(() =>
-  import('../components/sections/AboutSection').then((m) => ({ default: m.AboutSection }))
-)
 const ServicesSection = lazy(() =>
   import('../components/sections/ServicesSection').then((m) => ({ default: m.ServicesSection }))
 )
@@ -40,6 +39,14 @@ const EnquirySection = lazy(() =>
   import('../components/sections/EnquirySection').then((m) => ({ default: m.EnquirySection }))
 )
 
+function ScrollTriggerRefresh() {
+  useEffect(() => {
+    const { ScrollTrigger } = ensureGsapPlugins()
+    ScrollTrigger.refresh()
+  }, [])
+  return null
+}
+
 export default function HomePage() {
   const { services, testimonials, faqs, gallery } = useSiteContent()
 
@@ -53,8 +60,8 @@ export default function HomePage() {
       />
       <HeroSection />
       <TrustStripSection />
+      <AboutSection />
       <Suspense fallback={<div className="py-24 text-center text-deep/60">Loading section...</div>}>
-        <AboutSection />
         <ServicesSection services={services} />
         <PurificationProcessSection />
         <WhyChooseUsSection />
@@ -63,6 +70,7 @@ export default function HomePage() {
         <ServiceAreasSection />
         <FaqSection items={faqs} />
         <EnquirySection />
+        <ScrollTriggerRefresh />
       </Suspense>
     </>
   )

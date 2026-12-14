@@ -73,7 +73,7 @@ export function TestimonialsSection({ items = [] }) {
                   lineHeight: 1.4,
                 }}
               >
-                <ScrollReveal text={`“${current.quote}”`} />
+                <ScrollReveal text={`“${current.quote}”`} scrub={false} />
               </div>
 
               <div className="mt-8 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">

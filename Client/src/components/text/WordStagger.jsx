@@ -3,13 +3,13 @@ import { ensureGsapPlugins } from '../../lib/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * 6. WordStagger — words fade and slide in one by one on reveal (inherits heading typography).
+ * 6. WordStagger — words fade and slide in one by one via GSAP ScrollTrigger.
  */
 export function WordStagger({
   text = '',
   as: Tag = 'h2',
   className = '',
-  stagger = 0.05,
+  stagger = 0.055,
   ...rest
 }) {
   const reduced = useReducedMotion()
@@ -19,36 +19,31 @@ export function WordStagger({
   useLayoutEffect(() => {
     if (reduced || !containerRef.current) return
     const node = containerRef.current
-    const { gsap } = ensureGsapPlugins()
-    let obs
+    const { gsap, ScrollTrigger } = ensureGsapPlugins()
 
     const ctx = gsap.context(() => {
       const els = node.querySelectorAll('.fx-word-stagger__word')
-      gsap.set(els, { y: 18, opacity: 0 })
-
-      obs = new IntersectionObserver(
-        (entries) => {
-          if (entries[0]?.isIntersecting) {
-            gsap.to(els, {
-              y: 0,
-              opacity: 1,
-              duration: 0.55,
-              stagger,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-            })
-            obs.disconnect()
-          }
-        },
-        { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+      gsap.fromTo(
+        els,
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 84%',
+            once: true,
+          },
+        }
       )
-      obs.observe(node)
     }, containerRef)
 
-    return () => {
-      if (obs) obs.disconnect()
-      ctx.revert()
-    }
+    ScrollTrigger.refresh()
+    return () => ctx.revert()
   }, [text, stagger, reduced])
 
   return (
