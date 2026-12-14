@@ -14,10 +14,11 @@ export function FaqSection({ items = [] }) {
         <SectionHeader
           eyebrow={t.sections.faqTag}
           title={t.sections.faqTitle}
+          align="center"
           animated="fade"
         />
 
-        <div className="space-y-4 max-w-4xl">
+        <div className="space-y-4 max-w-4xl mx-auto">
           {items.map((faq, idx) => {
             const isOpen = openIdx === idx
             return (

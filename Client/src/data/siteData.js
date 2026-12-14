@@ -26,6 +26,21 @@ export const STATS = {
   areas: { end: 3, suffix: '', display: '3' },
 }
 
+export const SUPPORTED_BRANDS = [
+  { name: 'Aquaguard', note: 'RO + UV + Copper' },
+  { name: 'Kent', note: 'Mineral RO & Grand' },
+  { name: 'Pureit', note: 'Eco & Copper RO' },
+  { name: 'Livpure', note: 'Smart & Alkaline' },
+  { name: 'AO Smith', note: 'Under-Sink & Wall' },
+  { name: 'Eureka Forbes', note: 'Domestic & UV' },
+  { name: 'Blue Star', note: 'Immuno & Commercial' },
+  { name: 'LG', note: 'Stainless Tank RO' },
+  { name: 'Havells', note: 'Max Alkaline RO' },
+  { name: 'Faber', note: 'Under-Counter RO' },
+  { name: 'Aquafresh', note: 'Borewell High-TDS' },
+  { name: 'All RO Plants', note: '25–1000+ LPH' },
+]
+
 export function buildWhatsAppUrl({
   name = '',
   area = 'Coimbatore',
